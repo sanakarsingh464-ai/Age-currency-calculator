@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartKit - Age, Currency & Reviews</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #a855f7;
+            --star-color: #fbbf24;
+            --border-color: #334155;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .tools-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+        }
+
+        .tools-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .row > div {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .swap-btn {
+            width: auto;
+            padding: 12px 14px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            font-size: 1.1rem;
+        }
+
+        /* Result Box */
+        .result-box {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .age-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 8px;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-item small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .currency-output {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Star Rating System */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 2rem;
+            color: var(--border-color);
+            cursor: pointer;
+            transition: color 0.2s;
+            margin: 0;
+        }
+
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: var(--star-color);
+        }
+
+        /* Reviews List */
+        .reviews-list {
+            margin-top: 24px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .review-item {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .review-stars {
+            color: var(--star-color);
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .review-date {
+            font-size: 0.72rem;
+            color: #64748b;
+            margin-top: 6px;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 30px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SmartKit Utilities</h1>
+        <p>Age Converter, Currency Converter aur Apna 5-Star Review yahan dein!</p>
+    </header>
+
+    <div class="container">
+        <!-- Tools Grid -->
+        <div class="tools-grid">
+            
+            <!-- 1. Age Converter -->
+            <div class="card">
+                <h2>🎂 Age Converter</h2>
+                <div class="form-group">
+                    <label for="dob">Apni Date of Birth (Janm Tithi) chunein:</label>
+                    <input type="date" id="dob">
+                </div>
+                <button onclick="calculateAge()">Calculate Age</button>
+
+                <div id="ageResult" class="result-box">
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Aapki Exact Umar:</p>
+                    <div class="age-stats">
+                        <div class="stat-item">
+                            <span id="years">0</span>
+                            <small>Years</small>
+                        </div>
+                        <div class="stat-item">
+                            <span id="months">0</span>
+                            <small>Months</small>
+                        </div>
+                        <div class="stat-item">
+                            <span id="days">0</span>
+                            <small>Days</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Currency Converter -->
+            <div class="card">
+                <h2>💱 Currency Converter</h2>
+                <div class="form-group">
+                    <label for="amount">Amount (Rakam) dalein:</label>
+                    <input type="number" id="amount" value="100" min="0" step="any">
+                </div>
+
+                <div class="form-group row">
+                    <div>
+                        <label for="fromCurrency">From:</label>
+                        <select id="fromCurrency">
+                            <option value="NPR">NPR (Nepali Rupee)</option>
+                            <option value="INR">INR (Indian Rupee)</option>
+                            <option value="USD" selected>USD (US Dollar)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="GBP">GBP (British Pound)</option>
+                            <option value="AED">AED (UAE Dirham)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="swap-btn" onclick="swapCurrencies()" title="Swap">⇄</button>
+                    <div>
+                        <label for="toCurrency">To:</label>
+                        <select id="toCurrency">
+                            <option value="NPR" selected>NPR (Nepali Rupee)</option>
+                            <option value="INR">INR (Indian Rupee)</option>
+                            <option value="USD">USD (US Dollar)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="GBP">GBP (British Pound)</option>
+                            <option value="AED">AED (UAE Dirham)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="convertCurrency()">Convert Now</button>
+
+                <div id="currencyResult" class="result-box">
+                    <p style="font-size: 0.85rem; color: var(--text-muted);" id="conversionText"></p>
+                    <div class="currency-output" id="convertedAmount"></div>
+                    <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate offline exchange rates used</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3. User Review & 5-Star Rating System -->
+        <div class="card">
+            <h2>⭐ User Reviews & Feedback</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+                Tools ko test karne ke baad apna feedback aur 5-star tak rating zaroor dein!
+            </p>
+
+            <form id="reviewForm" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label>Rating chunein (1 se 5 Star):</label>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" required />
+                        <label for="star5" title="5 stars">★</label>
+                        <input type="radio" id="star4" name="rating" value="4" />
+                        <label for="star4" title="4 stars">★</label>
+                        <input type="radio" id="star3" name="rating" value="3" />
+                        <label for="star3" title="3 stars">★</label>
+                        <input type="radio" id="star2" name="rating" value="2" />
+                        <label for="star2" title="2 stars">★</label>
+                        <input type="radio" id="star1" name="rating" value="1" />
+                        <label for="star1" title="1 star">★</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewerName">Aapka Naam:</label>
+                    <input type="text" id="reviewerName" placeholder="Apna naam likhein..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewText">Aapka Review:</label>
+                    <textarea id="reviewText" rows="3" placeholder="Website kaisi lagi? Apna experience share karein..." required></textarea>
+                </div>
+
+                <button type="submit">Submit Review</button>
+            </form>
+
+            <!-- Submitted Reviews Section -->
+            <div class="reviews-list" id="reviewsList">
+                <!-- Reviews dynamically JS se load honge -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 SmartKit Utilities. Made for testing & feedback.</p>
+    </footer>
+
+    <script>
+        // --- 1. AGE CONVERTER LOGIC ---
+        function calculateAge() {
+            const dobInput = document.getElementById('dob').value;
+            if (!dobInput) {
+                alert('Kripya apni Date of Birth chunein!');
+                return;
+            }
+
+            const dob = new Date(dobInput);
+            const today = new Date();
+
+            if (dob > today) {
+                alert('Date of Birth aaj ki tarikh se aage nahi ho sakti!');
+                return;
+            }
+
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            document.getElementById('ageResult').classList.add('show');
+        }
+
+        // --- 2. CURRENCY CONVERTER LOGIC ---
+        // Approximate rates relative to 1 USD
+        const exchangeRates = {
+            USD: 1,
+            NPR: 134.50,
+            INR: 84.05,
+            EUR: 0.92,
+            GBP: 0.77,
+            AED: 3.67
+        };
+
+        function swapCurrencies() {
+            const fromSelect = document.getElementById('fromCurrency');
+            const toSelect = document.getElementById('toCurrency');
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+            convertCurrency();
+        }
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const from = document.getElementById('fromCurrency').value;
+            const to = document.getElementById('toCurrency').value;
+
+            if (isNaN(amount) || amount < 0) {
+                alert('Kripya sahi amount dalein!');
+                return;
+            }
+
+            // Pehle USD mein convert karein, phir target currency mein
+            const amountInUSD = amount / exchangeRates[from];
+            const converted = amountInUSD * exchangeRates[to];
+
+            document.getElementById('conversionText').textContent = `${amount} ${from} =`;
+            document.getElementById('convertedAmount').textContent = `${converted.toFixed(2)} ${to}`;
+            document.getElementById('currencyResult').classList.add('show');
+        }
+
+        // --- 3. 5-STAR REVIEW SYSTEM LOGIC ---
+        const defaultReviews = [
+            {
+                name: "Aarav Sharma",
+                rating: 5,
+                text: "Bahut hi badhiya website hai! Age aur currency dono ekdum fast calculate hote hain.",
+                date: "Today"
+            }
+        ];
+
+        function loadReviews() {
+            const savedReviews = JSON.parse(localStorage.getItem('smartkit_reviews')) || defaultReviews;
+            const list = document.getElementById('reviewsList');
+            list.innerHTML = '';
+
+            savedReviews.forEach(review => {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const item = document.createElement('div');
+                item.className = 'review-item';
+                item.innerHTML = `
+                    <div class="review-header">
+                        <span class="reviewer-name">${escapeHTML(review.name)}</span>
+                        <span class="review-stars">${stars} (${review.rating}/5)</span>
+                    </div>
+                    <p class="review-text">${escapeHTML(review.text)}</p>
+                    <span class="review-date">${review.date}</span>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            
+            const ratingInput = document.querySelector('input[name="rating"]:checked');
+            const name = document.getElementById('reviewerName').value.trim();
+            const text = document.getElementById('reviewText').value.trim();
+
+            if (!ratingInput) {
+                alert('Kripya 1 se 5 star ke beech rating dein!');
+                return;
+            }
+
+            const newReview = {
+                name: name,
+                rating: parseInt(ratingInput.value),
+                text: text,
+                date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+            };
+
+            const savedReviews = JSON.parse(localStorage.getItem('smartkit_reviews')) || defaultReviews;
+            savedReviews.unshift(newReview); // Naya review sabse upar dikhayein
+            localStorage.setItem('smartkit_reviews', JSON.stringify(savedReviews));
+
+            document.getElementById('reviewForm').reset();
+            loadReviews();
+        }
+
+        // Security helper to prevent HTML injection
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag])
+            );
+        }
+
+        // Page load hone par reviews aur default currency convert karein
+        window.onload = function() {
+            loadReviews();
+            convertCurrency();
+        };
+    </script>
+</body>
+</html>
