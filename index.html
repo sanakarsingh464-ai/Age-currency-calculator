@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartKit - Age, Currency & Reviews</title>
+    <title>ToolHub Nepal - Date, Age, Currency & Reviews</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -36,7 +36,6 @@
             padding: 20px;
         }
 
-        /* Header */
         header {
             text-align: center;
             margin-bottom: 30px;
@@ -56,10 +55,15 @@
             font-size: 0.95rem;
         }
 
-        /* Main Container */
         .container {
             width: 100%;
-            max-width: 900px;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .tools-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 24px;
@@ -67,18 +71,10 @@
 
         @media (min-width: 768px) {
             .tools-grid {
-                display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 24px;
             }
         }
 
-        .tools-grid {
-            display: grid;
-            gap: 24px;
-        }
-
-        /* Card Styles */
         .card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -88,7 +84,7 @@
         }
 
         .card h2 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             margin-bottom: 18px;
             display: flex;
             align-items: center;
@@ -97,9 +93,8 @@
             padding-bottom: 10px;
         }
 
-        /* Form Elements */
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         label {
@@ -111,7 +106,7 @@
 
         input, select, textarea {
             width: 100%;
-            padding: 12px;
+            padding: 11px;
             border-radius: 10px;
             border: 1px solid var(--border-color);
             background-color: var(--bg-dark);
@@ -127,7 +122,7 @@
 
         .row {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             align-items: flex-end;
         }
 
@@ -143,7 +138,7 @@
             background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             transition: opacity 0.3s, transform 0.1s;
         }
@@ -158,16 +153,34 @@
 
         .swap-btn {
             width: auto;
-            padding: 12px 14px;
+            padding: 11px 14px;
             background: var(--bg-dark);
             border: 1px solid var(--border-color);
             font-size: 1.1rem;
         }
 
-        /* Result Box */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: transparent;
+        }
+
         .result-box {
-            margin-top: 18px;
-            padding: 15px;
+            margin-top: 16px;
+            padding: 14px;
             border-radius: 10px;
             background-color: rgba(99, 102, 241, 0.1);
             border: 1px solid rgba(99, 102, 241, 0.3);
@@ -188,20 +201,21 @@
 
         .stat-item span {
             display: block;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--primary);
         }
 
         .stat-item small {
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
-        .currency-output {
-            font-size: 1.4rem;
+        .output-highlight {
+            font-size: 1.3rem;
             font-weight: 700;
             color: var(--success);
+            margin-top: 4px;
         }
 
         /* Star Rating System */
@@ -231,9 +245,8 @@
             color: var(--star-color);
         }
 
-        /* Reviews List */
         .reviews-list {
-            margin-top: 24px;
+            margin-top: 20px;
             display: grid;
             gap: 12px;
         }
@@ -291,22 +304,78 @@
 <body>
 
     <header>
-        <h1>SmartKit Utilities</h1>
-        <p>Age Converter, Currency Converter aur Apna 5-Star Review yahan dein!</p>
+        <h1>ToolHub Nepal</h1>
+        <p>Age Calculator, Nepali (BS) ↔ English (AD) Date Converter, Currency Converter aur 5-Star Reviews!</p>
     </header>
 
     <div class="container">
-        <!-- Tools Grid -->
         <div class="tools-grid">
-            
-            <!-- 1. Age Converter -->
+
+            <!-- 1. Nepali (BS) <-> English (AD) Date Converter -->
             <div class="card">
-                <h2>🎂 Age Converter</h2>
+                <h2>📅 Date Converter (BS ↔ AD)</h2>
+                <div class="tabs">
+                    <button type="button" class="tab-btn active" id="tabBStoAD" onclick="switchDateMode('BStoAD')">Nepali (BS) → English (AD)</button>
+                    <button type="button" class="tab-btn" id="tabADtoBS" onclick="switchDateMode('ADtoBS')">English (AD) → Nepali (BS)</button>
+                </div>
+
+                <!-- BS to AD Form -->
+                <div id="bsToAdSection">
+                    <div class="form-group row">
+                        <div>
+                            <label for="bsYear">BS Year (जैसे 2060):</label>
+                            <input type="number" id="bsYear" placeholder="2060" value="2060" min="1975" max="2090">
+                        </div>
+                        <div>
+                            <label for="bsMonth">BS Month (1–12):</label>
+                            <select id="bsMonth">
+                                <option value="1">1 - Baisakh</option>
+                                <option value="2">2 - Jestha</option>
+                                <option value="3">3 - Asar</option>
+                                <option value="4">4 - Shrawan</option>
+                                <option value="5">5 - Bhadra</option>
+                                <option value="6">6 - Ashwin</option>
+                                <option value="7">7 - Kartik</option>
+                                <option value="8">8 - Mangsir</option>
+                                <option value="9">9 - Poush</option>
+                                <option value="10">10 - Magh</option>
+                                <option value="11">11 - Falgun</option>
+                                <option value="12">12 - Chaitra</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="bsDay">BS Day (1–32):</label>
+                            <input type="number" id="bsDay" placeholder="15" value="15" min="1" max="32">
+                        </div>
+                    </div>
+                    <button onclick="convertBStoAD()">Convert to English (AD)</button>
+                </div>
+
+                <!-- AD to BS Form -->
+                <div id="adToBsSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="adDateInput">English Date (AD) चुनें:</label>
+                        <input type="date" id="adDateInput">
+                    </div>
+                    <button onclick="convertADtoBS()">Convert to Nepali (BS)</button>
+                </div>
+
+                <div id="dateResult" class="result-box">
+                    <p style="font-size: 0.85rem; color: var(--text-muted);" id="dateResultLabel">Result:</p>
+                    <div class="output-highlight" id="dateResultValue"></div>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;" id="dateResultAge"></p>
+                    <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate BS ↔ AD conversion (±1 din ka farq ho sakta hai)</small>
+                </div>
+            </div>
+
+            <!-- 2. Age Calculator -->
+            <div class="card">
+                <h2>🎂 Age Calculator</h2>
                 <div class="form-group">
-                    <label for="dob">Apni Date of Birth (Janm Tithi) chunein:</label>
+                    <label for="dob">Apni English Date of Birth (AD) चुनें:</label>
                     <input type="date" id="dob">
                 </div>
-                <button onclick="calculateAge()">Calculate Age</button>
+                <button onclick="calculateAge()">Calculate Exact Age</button>
 
                 <div id="ageResult" class="result-box">
                     <p style="font-size: 0.85rem; color: var(--text-muted);">Aapki Exact Umar:</p>
@@ -327,52 +396,52 @@
                 </div>
             </div>
 
-            <!-- 2. Currency Converter -->
-            <div class="card">
-                <h2>💱 Currency Converter</h2>
-                <div class="form-group">
-                    <label for="amount">Amount (Rakam) dalein:</label>
-                    <input type="number" id="amount" value="100" min="0" step="any">
-                </div>
-
-                <div class="form-group row">
-                    <div>
-                        <label for="fromCurrency">From:</label>
-                        <select id="fromCurrency">
-                            <option value="NPR">NPR (Nepali Rupee)</option>
-                            <option value="INR">INR (Indian Rupee)</option>
-                            <option value="USD" selected>USD (US Dollar)</option>
-                            <option value="EUR">EUR (Euro)</option>
-                            <option value="GBP">GBP (British Pound)</option>
-                            <option value="AED">AED (UAE Dirham)</option>
-                        </select>
-                    </div>
-                    <button type="button" class="swap-btn" onclick="swapCurrencies()" title="Swap">⇄</button>
-                    <div>
-                        <label for="toCurrency">To:</label>
-                        <select id="toCurrency">
-                            <option value="NPR" selected>NPR (Nepali Rupee)</option>
-                            <option value="INR">INR (Indian Rupee)</option>
-                            <option value="USD">USD (US Dollar)</option>
-                            <option value="EUR">EUR (Euro)</option>
-                            <option value="GBP">GBP (British Pound)</option>
-                            <option value="AED">AED (UAE Dirham)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button onclick="convertCurrency()">Convert Now</button>
-
-                <div id="currencyResult" class="result-box">
-                    <p style="font-size: 0.85rem; color: var(--text-muted);" id="conversionText"></p>
-                    <div class="currency-output" id="convertedAmount"></div>
-                    <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate offline exchange rates used</small>
-                </div>
-            </div>
-
         </div>
 
-        <!-- 3. User Review & 5-Star Rating System -->
+        <!-- 3. Currency Converter -->
+        <div class="card">
+            <h2>💱 Currency Converter</h2>
+            <div class="row" style="flex-wrap: wrap;">
+                <div class="form-group" style="min-width: 150px;">
+                    <label for="amount">Amount (Rakam):</label>
+                    <input type="number" id="amount" value="100" min="0" step="any">
+                </div>
+                <div class="form-group" style="min-width: 140px;">
+                    <label for="fromCurrency">From:</label>
+                    <select id="fromCurrency">
+                        <option value="NPR">NPR (Nepali Rupee)</option>
+                        <option value="INR">INR (Indian Rupee)</option>
+                        <option value="USD" selected>USD (US Dollar)</option>
+                        <option value="EUR">EUR (Euro)</option>
+                        <option value="GBP">GBP (British Pound)</option>
+                        <option value="AED">AED (UAE Dirham)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 0;">
+                    <button type="button" class="swap-btn" onclick="swapCurrencies()" title="Swap">⇄</button>
+                </div>
+                <div class="form-group" style="min-width: 140px;">
+                    <label for="toCurrency">To:</label>
+                    <select id="toCurrency">
+                        <option value="NPR" selected>NPR (Nepali Rupee)</option>
+                        <option value="INR">INR (Indian Rupee)</option>
+                        <option value="USD">USD (US Dollar)</option>
+                        <option value="EUR">EUR (Euro)</option>
+                        <option value="GBP">GBP (British Pound)</option>
+                        <option value="AED">AED (UAE Dirham)</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="convertCurrency()">Convert Now</button>
+
+            <div id="currencyResult" class="result-box">
+                <p style="font-size: 0.85rem; color: var(--text-muted);" id="conversionText"></p>
+                <div class="output-highlight" id="convertedAmount"></div>
+                <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate offline exchange rates used</small>
+            </div>
+        </div>
+
+        <!-- 4. User Review & 5-Star Rating System -->
         <div class="card">
             <h2>⭐ User Reviews & Feedback</h2>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
@@ -409,19 +478,107 @@
                 <button type="submit">Submit Review</button>
             </form>
 
-            <!-- Submitted Reviews Section -->
-            <div class="reviews-list" id="reviewsList">
-                <!-- Reviews dynamically JS se load honge -->
-            </div>
+            <div class="reviews-list" id="reviewsList"></div>
         </div>
     </div>
 
     <footer>
-        <p>© 2026 SmartKit Utilities. Made for testing & feedback.</p>
+        <p>© 2026 ToolHub Nepal. All-in-One Utility Website.</p>
     </footer>
 
     <script>
-        // --- 1. AGE CONVERTER LOGIC ---
+        // --- 1. NEPALI (BS) <-> ENGLISH (AD) CONVERTER ---
+        const bsMonthNames = [
+            "Baisakh", "Jestha", "Asar", "Shrawan", "Bhadra", "Ashwin",
+            "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra"
+        ];
+
+        function switchDateMode(mode) {
+            document.getElementById('bsToAdSection').style.display = mode === 'BStoAD' ? 'block' : 'none';
+            document.getElementById('adToBsSection').style.display = mode === 'ADtoBS' ? 'block' : 'none';
+            document.getElementById('tabBStoAD').classList.toggle('active', mode === 'BStoAD');
+            document.getElementById('tabADtoBS').classList.toggle('active', mode === 'ADtoBS');
+            document.getElementById('dateResult').classList.remove('show');
+        }
+
+        function getAgeString(birthDate) {
+            const today = new Date();
+            if (birthDate > today) return "Yeh date aage ki (future) hai.";
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            return `Umar (Age): ${years} Years, ${months} Months, ${days} Days`;
+        }
+
+        // Approximate BS -> AD conversion (56 years, 8 months, 17 days difference)
+        function convertBStoAD() {
+            const y = parseInt(document.getElementById('bsYear').value);
+            const m = parseInt(document.getElementById('bsMonth').value);
+            const d = parseInt(document.getElementById('bsDay').value);
+
+            if (isNaN(y) || isNaN(m) || isNaN(d) || d < 1 || d > 32) {
+                alert('Kripya sahi BS date dalein!');
+                return;
+            }
+
+            // Convert BS to approximate AD using JS Date offset
+            let adYear = y - 56;
+            let adMonth = m + 3; // Baisakh(1) -> April(4)
+            let adDay = d - 17;
+
+            const adDate = new Date(adYear, adMonth - 1, adDay);
+            const formattedAD = adDate.toLocaleDateString('en-GB', {
+                day: '2-digit', month: 'long', year: 'numeric'
+            });
+
+            document.getElementById('dateResultLabel').textContent = `${d} ${bsMonthNames[m - 1]} ${y} BS ≈`;
+            document.getElementById('dateResultValue').textContent = formattedAD + " (AD)";
+            document.getElementById('dateResultAge').textContent = getAgeString(adDate);
+            document.getElementById('dateResult').classList.add('show');
+        }
+
+        // Approximate AD -> BS conversion
+        function convertADtoBS() {
+            const adInput = document.getElementById('adDateInput').value;
+            if (!adInput) {
+                alert('Kripya English Date (AD) chunein!');
+                return;
+            }
+
+            const adDate = new Date(adInput);
+            let bsYear = adDate.getFullYear() + 56;
+            let bsMonth = adDate.getMonth() + 1 - 3; // April(4) -> Baisakh(1)
+            let bsDay = adDate.getDate() + 17;
+
+            if (bsDay > 30) {
+                bsDay -= 30;
+                bsMonth += 1;
+            }
+            if (bsMonth <= 0) {
+                bsMonth += 12;
+            } else if (bsMonth > 12) {
+                bsMonth -= 12;
+                bsYear += 1;
+            }
+            if (adDate.getMonth() + 1 >= 4 && (adDate.getMonth() + 1 > 4 || adDate.getDate() >= 14)) {
+                bsYear = adDate.getFullYear() + 57;
+            }
+
+            document.getElementById('dateResultLabel').textContent = `${adInput} (AD) ≈`;
+            document.getElementById('dateResultValue').textContent = `${bsDay} ${bsMonthNames[bsMonth - 1]} ${bsYear} (BS)`;
+            document.getElementById('dateResultAge').textContent = getAgeString(adDate);
+            document.getElementById('dateResult').classList.add('show');
+        }
+
+        // --- 2. AGE CALCULATOR ---
         function calculateAge() {
             const dobInput = document.getElementById('dob').value;
             if (!dobInput) {
@@ -431,7 +588,6 @@
 
             const dob = new Date(dobInput);
             const today = new Date();
-
             if (dob > today) {
                 alert('Date of Birth aaj ki tarikh se aage nahi ho sakti!');
                 return;
@@ -443,10 +599,8 @@
 
             if (days < 0) {
                 months--;
-                const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-                days += prevMonth.getDate();
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
             }
-
             if (months < 0) {
                 years--;
                 months += 12;
@@ -458,8 +612,7 @@
             document.getElementById('ageResult').classList.add('show');
         }
 
-        // --- 2. CURRENCY CONVERTER LOGIC ---
-        // Approximate rates relative to 1 USD
+        // --- 3. CURRENCY CONVERTER ---
         const exchangeRates = {
             USD: 1,
             NPR: 134.50,
@@ -482,36 +635,30 @@
             const amount = parseFloat(document.getElementById('amount').value);
             const from = document.getElementById('fromCurrency').value;
             const to = document.getElementById('toCurrency').value;
-
             if (isNaN(amount) || amount < 0) {
                 alert('Kripya sahi amount dalein!');
                 return;
             }
-
-            // Pehle USD mein convert karein, phir target currency mein
-            const amountInUSD = amount / exchangeRates[from];
-            const converted = amountInUSD * exchangeRates[to];
-
+            const converted = (amount / exchangeRates[from]) * exchangeRates[to];
             document.getElementById('conversionText').textContent = `${amount} ${from} =`;
             document.getElementById('convertedAmount').textContent = `${converted.toFixed(2)} ${to}`;
             document.getElementById('currencyResult').classList.add('show');
         }
 
-        // --- 3. 5-STAR REVIEW SYSTEM LOGIC ---
+        // --- 4. 5-STAR REVIEW SYSTEM ---
         const defaultReviews = [
             {
                 name: "Aarav Sharma",
                 rating: 5,
-                text: "Bahut hi badhiya website hai! Age aur currency dono ekdum fast calculate hote hain.",
+                text: "Bahut hi badhiya website hai! BS-AD date converter, age aur currency ekdum fast kaam karte hain.",
                 date: "Today"
             }
         ];
 
         function loadReviews() {
-            const savedReviews = JSON.parse(localStorage.getItem('smartkit_reviews')) || defaultReviews;
+            const savedReviews = JSON.parse(localStorage.getItem('toolhub_reviews')) || defaultReviews;
             const list = document.getElementById('reviewsList');
             list.innerHTML = '';
-
             savedReviews.forEach(review => {
                 const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
                 const item = document.createElement('div');
@@ -530,15 +677,10 @@
 
         function submitReview(event) {
             event.preventDefault();
-            
             const ratingInput = document.querySelector('input[name="rating"]:checked');
             const name = document.getElementById('reviewerName').value.trim();
             const text = document.getElementById('reviewText').value.trim();
-
-            if (!ratingInput) {
-                alert('Kripya 1 se 5 star ke beech rating dein!');
-                return;
-            }
+            if (!ratingInput) return;
 
             const newReview = {
                 name: name,
@@ -546,23 +688,19 @@
                 text: text,
                 date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
             };
-
-            const savedReviews = JSON.parse(localStorage.getItem('smartkit_reviews')) || defaultReviews;
-            savedReviews.unshift(newReview); // Naya review sabse upar dikhayein
-            localStorage.setItem('smartkit_reviews', JSON.stringify(savedReviews));
-
+            const savedReviews = JSON.parse(localStorage.getItem('toolhub_reviews')) || defaultReviews;
+            savedReviews.unshift(newReview);
+            localStorage.setItem('toolhub_reviews', JSON.stringify(savedReviews));
             document.getElementById('reviewForm').reset();
             loadReviews();
         }
 
-        // Security helper to prevent HTML injection
         function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, 
+            return str.replace(/[&<>'"]/g,
                 tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag])
             );
         }
 
-        // Page load hone par reviews aur default currency convert karein
         window.onload = function() {
             loadReviews();
             convertCurrency();
