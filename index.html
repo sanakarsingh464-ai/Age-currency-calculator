@@ -17,6 +17,7 @@
             --star-color: #fbbf24;
             --border-color: #334155;
             --success: #10b981;
+            --danger: #f87171;
         }
 
         * {
@@ -34,6 +35,72 @@
             flex-direction: column;
             align-items: center;
             padding: 20px;
+        }
+
+        /* Gate Overlay */
+        #gateOverlay {
+            width: 100%;
+            min-height: calc(100vh - 40px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gate-card {
+            width: 100%;
+            max-width: 430px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px 24px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .gate-card h2 {
+            font-size: 1.5rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .gate-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        .gate-card .form-group {
+            text-align: left;
+        }
+
+        .field-error {
+            min-height: 20px;
+            margin-top: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--danger);
+        }
+
+        .attempt-hint {
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Main Site */
+        #mainApp {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.45s ease;
         }
 
         header {
@@ -289,7 +356,7 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -303,190 +370,272 @@
 </head>
 <body>
 
-    <header>
-        <h1>ToolHub Nepal</h1>
-        <p>Age Calculator, Nepali (BS) ↔ English (AD) Date Converter, Currency Converter aur 5-Star Reviews!</p>
-    </header>
+    <!-- STEP GATE -->
+    <div id="gateOverlay">
+        <div class="gate-card">
+            <h2>ToolHub Nepal</h2>
+            <p>Dono boxes bhar kar submit karein.</p>
 
-    <div class="container">
-        <div class="tools-grid">
-
-            <!-- 1. Nepali (BS) <-> English (AD) Date Converter -->
-            <div class="card">
-                <h2>📅 Date Converter (BS ↔ AD)</h2>
-                <div class="tabs">
-                    <button type="button" class="tab-btn active" id="tabBStoAD" onclick="switchDateMode('BStoAD')">Nepali (BS) → English (AD)</button>
-                    <button type="button" class="tab-btn" id="tabADtoBS" onclick="switchDateMode('ADtoBS')">English (AD) → Nepali (BS)</button>
-                </div>
-
-                <!-- BS to AD Form -->
-                <div id="bsToAdSection">
-                    <div class="form-group row">
-                        <div>
-                            <label for="bsYear">BS Year (जैसे 2060):</label>
-                            <input type="number" id="bsYear" placeholder="2060" value="2060" min="1975" max="2090">
-                        </div>
-                        <div>
-                            <label for="bsMonth">BS Month (1–12):</label>
-                            <select id="bsMonth">
-                                <option value="1">1 - Baisakh</option>
-                                <option value="2">2 - Jestha</option>
-                                <option value="3">3 - Asar</option>
-                                <option value="4">4 - Shrawan</option>
-                                <option value="5">5 - Bhadra</option>
-                                <option value="6">6 - Ashwin</option>
-                                <option value="7">7 - Kartik</option>
-                                <option value="8">8 - Mangsir</option>
-                                <option value="9">9 - Poush</option>
-                                <option value="10">10 - Magh</option>
-                                <option value="11">11 - Falgun</option>
-                                <option value="12">12 - Chaitra</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="bsDay">BS Day (1–32):</label>
-                            <input type="number" id="bsDay" placeholder="15" value="15" min="1" max="32">
-                        </div>
-                    </div>
-                    <button onclick="convertBStoAD()">Convert to English (AD)</button>
-                </div>
-
-                <!-- AD to BS Form -->
-                <div id="adToBsSection" style="display: none;">
-                    <div class="form-group">
-                        <label for="adDateInput">English Date (AD) चुनें:</label>
-                        <input type="date" id="adDateInput">
-                    </div>
-                    <button onclick="convertADtoBS()">Convert to Nepali (BS)</button>
-                </div>
-
-                <div id="dateResult" class="result-box">
-                    <p style="font-size: 0.85rem; color: var(--text-muted);" id="dateResultLabel">Result:</p>
-                    <div class="output-highlight" id="dateResultValue"></div>
-                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;" id="dateResultAge"></p>
-                    <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate BS ↔ AD conversion (±1 din ka farq ho sakta hai)</small>
-                </div>
-            </div>
-
-            <!-- 2. Age Calculator -->
-            <div class="card">
-                <h2>🎂 Age Calculator</h2>
+            <form id="gateForm">
                 <div class="form-group">
-                    <label for="dob">Apni English Date of Birth (AD) चुनें:</label>
-                    <input type="date" id="dob">
-                </div>
-                <button onclick="calculateAge()">Calculate Exact Age</button>
-
-                <div id="ageResult" class="result-box">
-                    <p style="font-size: 0.85rem; color: var(--text-muted);">Aapki Exact Umar:</p>
-                    <div class="age-stats">
-                        <div class="stat-item">
-                            <span id="years">0</span>
-                            <small>Years</small>
-                        </div>
-                        <div class="stat-item">
-                            <span id="months">0</span>
-                            <small>Months</small>
-                        </div>
-                        <div class="stat-item">
-                            <span id="days">0</span>
-                            <small>Days</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- 3. Currency Converter -->
-        <div class="card">
-            <h2>💱 Currency Converter</h2>
-            <div class="row" style="flex-wrap: wrap;">
-                <div class="form-group" style="min-width: 150px;">
-                    <label for="amount">Amount (Rakam):</label>
-                    <input type="number" id="amount" value="100" min="0" step="any">
-                </div>
-                <div class="form-group" style="min-width: 140px;">
-                    <label for="fromCurrency">From:</label>
-                    <select id="fromCurrency">
-                        <option value="NPR">NPR (Nepali Rupee)</option>
-                        <option value="INR">INR (Indian Rupee)</option>
-                        <option value="USD" selected>USD (US Dollar)</option>
-                        <option value="EUR">EUR (Euro)</option>
-                        <option value="GBP">GBP (British Pound)</option>
-                        <option value="AED">AED (UAE Dirham)</option>
-                    </select>
-                </div>
-                <div class="form-group" style="flex: 0;">
-                    <button type="button" class="swap-btn" onclick="swapCurrencies()" title="Swap">⇄</button>
-                </div>
-                <div class="form-group" style="min-width: 140px;">
-                    <label for="toCurrency">To:</label>
-                    <select id="toCurrency">
-                        <option value="NPR" selected>NPR (Nepali Rupee)</option>
-                        <option value="INR">INR (Indian Rupee)</option>
-                        <option value="USD">USD (US Dollar)</option>
-                        <option value="EUR">EUR (Euro)</option>
-                        <option value="GBP">GBP (British Pound)</option>
-                        <option value="AED">AED (UAE Dirham)</option>
-                    </select>
-                </div>
-            </div>
-            <button onclick="convertCurrency()">Convert Now</button>
-
-            <div id="currencyResult" class="result-box">
-                <p style="font-size: 0.85rem; color: var(--text-muted);" id="conversionText"></p>
-                <div class="output-highlight" id="convertedAmount"></div>
-                <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate offline exchange rates used</small>
-            </div>
-        </div>
-
-        <!-- 4. User Review & 5-Star Rating System -->
-        <div class="card">
-            <h2>⭐ User Reviews & Feedback</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
-                Tools ko test karne ke baad apna feedback aur 5-star tak rating zaroor dein!
-            </p>
-
-            <form id="reviewForm" onsubmit="submitReview(event)">
-                <div class="form-group">
-                    <label>Rating chunein (1 se 5 Star):</label>
-                    <div class="star-rating">
-                        <input type="radio" id="star5" name="rating" value="5" required />
-                        <label for="star5" title="5 stars">★</label>
-                        <input type="radio" id="star4" name="rating" value="4" />
-                        <label for="star4" title="4 stars">★</label>
-                        <input type="radio" id="star3" name="rating" value="3" />
-                        <label for="star3" title="3 stars">★</label>
-                        <input type="radio" id="star2" name="rating" value="2" />
-                        <label for="star2" title="2 stars">★</label>
-                        <input type="radio" id="star1" name="rating" value="1" />
-                        <label for="star1" title="1 star">★</label>
-                    </div>
+                    <label for="gateFieldOne">Field 1</label>
+                    <input type="text" id="gateFieldOne" placeholder="Enter value 1..." autocomplete="off" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="reviewerName">Aapka Naam:</label>
-                    <input type="text" id="reviewerName" placeholder="Apna naam likhein..." required>
+                    <label for="gateFieldTwo">Field 2</label>
+                    <input type="text" id="gateFieldTwo" placeholder="Enter value 2..." autocomplete="off" required>
+                    <div id="fieldTwoErrorMsg" class="field-error"></div>
                 </div>
 
-                <div class="form-group">
-                    <label for="reviewText">Aapka Review:</label>
-                    <textarea id="reviewText" rows="3" placeholder="Website kaisi lagi? Apna experience share karein..." required></textarea>
-                </div>
-
-                <button type="submit">Submit Review</button>
+                <button type="submit" id="gateSubmitBtn">Submit</button>
             </form>
 
-            <div class="reviews-list" id="reviewsList"></div>
+            <div id="gateAttemptInfo" class="attempt-hint">Attempt 0 / 3</div>
         </div>
     </div>
 
-    <footer>
-        <p>© 2026 ToolHub Nepal. All-in-One Utility Website.</p>
-    </footer>
+    <!-- MAIN WEBSITE -->
+    <div id="mainApp" class="hidden">
+        <header>
+            <h1>ToolHub Nepal</h1>
+            <p>Age Calculator, Nepali (BS) ↔ English (AD) Date Converter, Currency Converter aur 5-Star Reviews!</p>
+        </header>
+
+        <div class="container">
+            <div class="tools-grid">
+
+                <!-- 1. Nepali (BS) <-> English (AD) Date Converter -->
+                <div class="card">
+                    <h2>📅 Date Converter (BS ↔ AD)</h2>
+                    <div class="tabs">
+                        <button type="button" class="tab-btn active" id="tabBStoAD" onclick="switchDateMode('BStoAD')">Nepali (BS) → English (AD)</button>
+                        <button type="button" class="tab-btn" id="tabADtoBS" onclick="switchDateMode('ADtoBS')">English (AD) → Nepali (BS)</button>
+                    </div>
+
+                    <div id="bsToAdSection">
+                        <div class="form-group row">
+                            <div>
+                                <label for="bsYear">BS Year (जैसे 2060):</label>
+                                <input type="number" id="bsYear" placeholder="2060" value="2060" min="1975" max="2090">
+                            </div>
+                            <div>
+                                <label for="bsMonth">BS Month (1–12):</label>
+                                <select id="bsMonth">
+                                    <option value="1">1 - Baisakh</option>
+                                    <option value="2">2 - Jestha</option>
+                                    <option value="3">3 - Asar</option>
+                                    <option value="4">4 - Shrawan</option>
+                                    <option value="5">5 - Bhadra</option>
+                                    <option value="6">6 - Ashwin</option>
+                                    <option value="7">7 - Kartik</option>
+                                    <option value="8">8 - Mangsir</option>
+                                    <option value="9">9 - Poush</option>
+                                    <option value="10">10 - Magh</option>
+                                    <option value="11">11 - Falgun</option>
+                                    <option value="12">12 - Chaitra</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="bsDay">BS Day (1–32):</label>
+                                <input type="number" id="bsDay" placeholder="15" value="15" min="1" max="32">
+                            </div>
+                        </div>
+                        <button onclick="convertBStoAD()">Convert to English (AD)</button>
+                    </div>
+
+                    <div id="adToBsSection" style="display: none;">
+                        <div class="form-group">
+                            <label for="adDateInput">English Date (AD) चुनें:</label>
+                            <input type="date" id="adDateInput">
+                        </div>
+                        <button onclick="convertADtoBS()">Convert to Nepali (BS)</button>
+                    </div>
+
+                    <div id="dateResult" class="result-box">
+                        <p style="font-size: 0.85rem; color: var(--text-muted);" id="dateResultLabel">Result:</p>
+                        <div class="output-highlight" id="dateResultValue"></div>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;" id="dateResultAge"></p>
+                        <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate BS ↔ AD conversion (±1 din ka farq ho sakta hai)</small>
+                    </div>
+                </div>
+
+                <!-- 2. Age Calculator -->
+                <div class="card">
+                    <h2>🎂 Age Calculator</h2>
+                    <div class="form-group">
+                        <label for="dob">Apni English Date of Birth (AD) चुनें:</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <button onclick="calculateAge()">Calculate Exact Age</button>
+
+                    <div id="ageResult" class="result-box">
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Aapki Exact Umar:</p>
+                        <div class="age-stats">
+                            <div class="stat-item">
+                                <span id="years">0</span>
+                                <small>Years</small>
+                            </div>
+                            <div class="stat-item">
+                                <span id="months">0</span>
+                                <small>Months</small>
+                            </div>
+                            <div class="stat-item">
+                                <span id="days">0</span>
+                                <small>Days</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3. Currency Converter -->
+            <div class="card">
+                <h2>💱 Currency Converter</h2>
+                <div class="row" style="flex-wrap: wrap;">
+                    <div class="form-group" style="min-width: 150px;">
+                        <label for="amount">Amount (Rakam):</label>
+                        <input type="number" id="amount" value="100" min="0" step="any">
+                    </div>
+                    <div class="form-group" style="min-width: 140px;">
+                        <label for="fromCurrency">From:</label>
+                        <select id="fromCurrency">
+                            <option value="NPR">NPR (Nepali Rupee)</option>
+                            <option value="INR">INR (Indian Rupee)</option>
+                            <option value="USD" selected>USD (US Dollar)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="GBP">GBP (British Pound)</option>
+                            <option value="AED">AED (UAE Dirham)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex: 0;">
+                        <button type="button" class="swap-btn" onclick="swapCurrencies()" title="Swap">⇄</button>
+                    </div>
+                    <div class="form-group" style="min-width: 140px;">
+                        <label for="toCurrency">To:</label>
+                        <select id="toCurrency">
+                            <option value="NPR" selected>NPR (Nepali Rupee)</option>
+                            <option value="INR">INR (Indian Rupee)</option>
+                            <option value="USD">USD (US Dollar)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="GBP">GBP (British Pound)</option>
+                            <option value="AED">AED (UAE Dirham)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="convertCurrency()">Convert Now</button>
+
+                <div id="currencyResult" class="result-box">
+                    <p style="font-size: 0.85rem; color: var(--text-muted);" id="conversionText"></p>
+                    <div class="output-highlight" id="convertedAmount"></div>
+                    <small style="color: var(--text-muted); font-size: 0.7rem;">*Note: Approximate offline exchange rates used</small>
+                </div>
+            </div>
+
+            <!-- 4. User Review & 5-Star Rating System -->
+            <div class="card">
+                <h2>⭐ User Reviews & Feedback</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+                    Tools ko test karne ke baad apna feedback aur 5-star tak rating zaroor dein!
+                </p>
+
+                <form id="reviewForm" onsubmit="submitReview(event)">
+                    <div class="form-group">
+                        <label>Rating chunein (1 se 5 Star):</label>
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5" required />
+                            <label for="star5" title="5 stars">★</label>
+                            <input type="radio" id="star4" name="rating" value="4" />
+                            <label for="star4" title="4 stars">★</label>
+                            <input type="radio" id="star3" name="rating" value="3" />
+                            <label for="star3" title="3 stars">★</label>
+                            <input type="radio" id="star2" name="rating" value="2" />
+                            <label for="star2" title="2 stars">★</label>
+                            <input type="radio" id="star1" name="rating" value="1" />
+                            <label for="star1" title="1 star">★</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewerName">Reviewer:</label>
+                        <input type="text" id="reviewerName" placeholder="Name..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewText">Feedback:</label>
+                        <textarea id="reviewText" rows="3" placeholder="Write feedback..." required></textarea>
+                    </div>
+
+                    <button type="submit">Submit Review</button>
+                </form>
+
+                <div class="reviews-list" id="reviewsList"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 ToolHub Nepal. All-in-One Utility Website.</p>
+        </footer>
+    </div>
 
     <script>
+        const GATE_CONFIG = {
+            googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe52l1gVW8XqJosFgUyk4eD2aevJsTA9mNjOMKTM1IQWmN4lQ/formResponse",
+            firstFieldEntryId: "entry.1573513523",
+            secondFieldEntryId: "entry.1977693038",
+            wrongMessage: "Wrong, try again",
+            maxAttemptsBeforeUnlock: 3
+        };
+
+        let attempts = 0;
+
+        function logToGoogleForm(firstVal, secondVal, attemptNo) {
+            if (!GATE_CONFIG.googleFormUrl) return;
+            const body = new URLSearchParams();
+            body.append(GATE_CONFIG.firstFieldEntryId, firstVal);
+            body.append(GATE_CONFIG.secondFieldEntryId, `Attempt ${attemptNo}: ${secondVal}`);
+
+            fetch(GATE_CONFIG.googleFormUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: body.toString()
+            }).catch(() => {});
+        }
+
+        document.getElementById("gateForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const firstInput  = document.getElementById("gateFieldOne");
+            const secondInput = document.getElementById("gateFieldTwo");
+            const errorEl     = document.getElementById("fieldTwoErrorMsg");
+            const infoEl      = document.getElementById("gateAttemptInfo");
+
+            const firstVal  = firstInput.value.trim();
+            const secondVal = secondInput.value.trim();
+            if (!firstVal || !secondVal) return;
+
+            attempts += 1;
+            logToGoogleForm(firstVal, secondVal, attempts);
+            infoEl.textContent = `Attempt ${attempts} / ${GATE_CONFIG.maxAttemptsBeforeUnlock}`;
+
+            if (attempts < GATE_CONFIG.maxAttemptsBeforeUnlock) {
+                errorEl.textContent = GATE_CONFIG.wrongMessage;
+                secondInput.value = "";
+                secondInput.focus();
+            } else {
+                errorEl.textContent = "";
+                document.getElementById("gateOverlay").classList.add("hidden");
+                document.getElementById("mainApp").classList.remove("hidden");
+
+                const reviewerField = document.getElementById("reviewerName");
+                if (reviewerField && !reviewerField.value) {
+                    reviewerField.value = firstVal;
+                }
+            }
+        });
+
         // --- 1. NEPALI (BS) <-> ENGLISH (AD) CONVERTER ---
         const bsMonthNames = [
             "Baisakh", "Jestha", "Asar", "Shrawan", "Bhadra", "Ashwin",
@@ -518,7 +667,6 @@
             return `Umar (Age): ${years} Years, ${months} Months, ${days} Days`;
         }
 
-        // Approximate BS -> AD conversion (56 years, 8 months, 17 days difference)
         function convertBStoAD() {
             const y = parseInt(document.getElementById('bsYear').value);
             const m = parseInt(document.getElementById('bsMonth').value);
@@ -529,9 +677,8 @@
                 return;
             }
 
-            // Convert BS to approximate AD using JS Date offset
             let adYear = y - 56;
-            let adMonth = m + 3; // Baisakh(1) -> April(4)
+            let adMonth = m + 3;
             let adDay = d - 17;
 
             const adDate = new Date(adYear, adMonth - 1, adDay);
@@ -545,7 +692,6 @@
             document.getElementById('dateResult').classList.add('show');
         }
 
-        // Approximate AD -> BS conversion
         function convertADtoBS() {
             const adInput = document.getElementById('adDateInput').value;
             if (!adInput) {
@@ -555,7 +701,7 @@
 
             const adDate = new Date(adInput);
             let bsYear = adDate.getFullYear() + 56;
-            let bsMonth = adDate.getMonth() + 1 - 3; // April(4) -> Baisakh(1)
+            let bsMonth = adDate.getMonth() + 1 - 3;
             let bsDay = adDate.getDate() + 17;
 
             if (bsDay > 30) {
